@@ -4,7 +4,7 @@
 @page "/MovieList"
 
 <h3>Popular movies</h3>
-<QuickGrid Items="@moviesDto.movieDtos.AsQueryable()">
+<QuickGrid Items="@moviesDto.results.AsQueryable()">
  <TemplateColumn>
         <a href="MovieDetails/@context.id" style="text-decoration: none; color: inherit;">
             <MovieHeader Movie=@context />
@@ -17,5 +17,6 @@
     protected override void OnInitialized()
     {
         moviesDto = TMDBService.GetPopularMovies();
+        Console.WriteLine($"Number of popular movies fetched: {moviesDto}");
     }
 }

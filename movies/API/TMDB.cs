@@ -424,7 +424,7 @@ public class TMDB : ITMDBApi
     static readonly PopularMoviesDto movies = JsonSerializer.Deserialize<PopularMoviesDto>(sampleData)!;
     public required string AccessToken { get; set; }
 
-    public MovieDto? GetMovie(int id) => movies.movieDtos.SingleOrDefault(m => m.id == id);
+    public MovieDto? GetMovie(int id) => movies.results.SingleOrDefault(m => m.id == id);
 
     public PopularMoviesDto GetPopularMovies() => movies;
 }
@@ -432,7 +432,7 @@ public class TMDB : ITMDBApi
 public class PopularMoviesDto
 {
     public int page { get; set; }
-    public MovieDto[] movieDtos { get; set; }
+    public MovieDto[] results { get; set; }
     public int total_pages { get; set; }
     public int total_results { get; set; }
 }

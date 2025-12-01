@@ -1,32 +1,33 @@
-﻿<h3>MovieHeader</h3>
+﻿@using movies.API
+<h3>MovieHeader</h3>
 
 <div class="movie-card" style="max-width: 600px; border: 1px solid #ccc; padding: 16px; border-radius: 8px; font-family: Arial;">
-    <h2>{{title}}</h2>
-    <p><em>Original Title:</em> {{original_title}}</p>
+    <h2>@Movie.title</h2>
+    <p><em>Original Title:</em> @Movie.original_title</p>
 
-    <img src="https://image.tmdb.org/t/p/w500{{poster_path}}"
-         alt="{{title}} poster"
+    <img src="https://image.tmdb.org/t/p/w500@(Movie.poster_path)"
+         alt="@Movie.title poster"
          style="width: 200px; border-radius: 4px; margin-bottom: 12px;">
 
     <div>
-        <strong>Release Date:</strong> {{release_date}} <br>
-        <strong>Language:</strong> {{original_language}} <br>
-        <strong>Genres:</strong> {{genre_ids}} <br>
-        <strong>Adult:</strong> {{adult}} <br>
-        <strong>Video:</strong> {{video}} <br>
+        <strong>Release Date:</strong> @Movie.release_date <br>
+        <strong>Language:</strong> Movie.original_language <br>
+        <strong>Genres:</strong> @Movie.genre_ids <br>
+        <strong>Adult:</strong> @Movie.adult <br>
+        <strong>Video:</strong> @Movie.video <br>
     </div>
 
     <h3>Overview</h3>
-    <p>{{overview}}</p>
+    <p>@Movie.overview</p>
 
     <div>
-        <strong>Popularity:</strong> {{popularity}} <br>
-        <strong>Vote Average:</strong> {{vote_average}} ({{vote_count}} votes) <br>
-        <strong>ID:</strong> {{id}}
+        <strong>Popularity:</strong> @Movie.popularity <br>
+        <strong>Vote Average:</strong> @Movie.vote_average (@Movie.vote_count votes) <br>
+        <strong>ID:</strong> @Movie.id
     </div>
 
     <div style="margin-top: 12px;">
-        <img src="https://image.tmdb.org/t/p/w780{{backdrop_path}}"
+        <img src="https://image.tmdb.org/t/p/w780@(Movie.backdrop_path)"
              alt="Backdrop image"
              style="width: 100%; border-radius: 4px;">
     </div>
@@ -34,5 +35,6 @@
 
 
 @code {
-
+    [Parameter]
+    public required MovieDto Movie { get; set; }
 }
