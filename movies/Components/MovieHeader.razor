@@ -1,0 +1,38 @@
+﻿<h3>MovieHeader</h3>
+
+<div class="movie-card" style="max-width: 600px; border: 1px solid #ccc; padding: 16px; border-radius: 8px; font-family: Arial;">
+    <h2>{{title}}</h2>
+    <p><em>Original Title:</em> {{original_title}}</p>
+
+    <img src="https://image.tmdb.org/t/p/w500{{poster_path}}"
+         alt="{{title}} poster"
+         style="width: 200px; border-radius: 4px; margin-bottom: 12px;">
+
+    <div>
+        <strong>Release Date:</strong> {{release_date}} <br>
+        <strong>Language:</strong> {{original_language}} <br>
+        <strong>Genres:</strong> {{genre_ids}} <br>
+        <strong>Adult:</strong> {{adult}} <br>
+        <strong>Video:</strong> {{video}} <br>
+    </div>
+
+    <h3>Overview</h3>
+    <p>{{overview}}</p>
+
+    <div>
+        <strong>Popularity:</strong> {{popularity}} <br>
+        <strong>Vote Average:</strong> {{vote_average}} ({{vote_count}} votes) <br>
+        <strong>ID:</strong> {{id}}
+    </div>
+
+    <div style="margin-top: 12px;">
+        <img src="https://image.tmdb.org/t/p/w780{{backdrop_path}}"
+             alt="Backdrop image"
+             style="width: 100%; border-radius: 4px;">
+    </div>
+</div>
+
+
+@code {
+
+}

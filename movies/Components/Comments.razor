@@ -1,0 +1,41 @@
+﻿@using movies.API
+<div class="container">
+ <h1>Comments for "@Movie?.title"</h1>
+ <div class="comment-section">
+ @foreach (var comment in CommentList)
+ {
+ <div class="comment">
+ <div class="comment-header">
+ <strong>@comment.Name</strong>
+ <span class="comment-date">@comment.DateTime.ToShortDateString()</span>
+ </div>
+ <p>@comment.Text</p>
+ </div>
+ }
+ </div>
+ <EditForm Model="newComment" OnValidSubmit="submitNewComment">
+ <div class="comment-form">
+ <DataAnnotationsValidator />
+ <input type="text" placeholder="Your Name" @bind="newComment.Name" />
+ <ValidationMessage For="()=>newComment.Name" />
+ <textarea placeholder="Your Comment" rows="4" @bind="newComment.Text"></textarea>
+ <ValidationMessage For="()=>newComment.Text" />
+ <button type="submit">Submit</button>
+ </div>
+ </EditForm>
+ <h2>Add a Comment</h2>
+</div>
+@code {
+ [Parameter]
+ public List<Comment> CommentList { get; set; } = new List<Comment>();
+ [Parameter]
+ public MovieDto? Movie { get; set; }
+ Comment newComment = new();
+ [Parameter]
+ public EventCallback<Comment> OnNewComment { get; set; }
+ void submitNewComment()
+ {
+        OnNewComment.InvokeAsync(newComment);
+        newComment = new();
+    }
+}

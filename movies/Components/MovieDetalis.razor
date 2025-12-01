@@ -1,0 +1,19 @@
+﻿@page "/MovieDetails/{movieId:int}"
+@rendermode InteractiveServer
+@using movies.API
+@inject ITMDBApi TMDBService
+<MovieHeader Movie="@movie" />
+<Comments Movie="@movie" CommentList="@comments"
+OnNewComment="@onNewComment" />
+@code {
+ [Parameter]
+ public int MovieId { get; set; }
+ MovieDto? movie;
+ List<Comment> comments = new();
+    protected override void OnParametersSet()
+    {
+        movie = TMDBService.GetMovie(MovieId);
+        comments = TMDBService.GetComments(MovieId);
+    }
+    void onNewComment(Comment comment) => TMDBService.AddComment(comment);
+}

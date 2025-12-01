@@ -1,0 +1,21 @@
+﻿@using movies.API
+@using Microsoft.AspNetCore.Components.QuickGrid
+@inject ITMDBApi TMDBService
+@page "/MovieList"
+
+<h3>Popular movies</h3>
+<QuickGrid Items="@moviesDto.movieDtos.AsQueryable()">
+ <TemplateColumn>
+        <a href="MovieDetails/@context.id" style="text-decoration: none; color: inherit;">
+            <MovieHeader Movie=@context />
+        </a>
+ </TemplateColumn>
+</QuickGrid>
+
+@code {
+    PopularMoviesDto moviesDto = default!;
+    protected override void OnInitialized()
+    {
+        moviesDto = TMDBService.GetPopularMovies();
+    }
+}
